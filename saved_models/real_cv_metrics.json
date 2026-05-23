@@ -1,0 +1,22 @@
+{
+  "Ridge": {
+    "cv_rmse": 1.4072,
+    "cv_r2": 0.3461,
+    "cv_mae": 1.1441
+  },
+  "Random Forest": {
+    "cv_rmse": 1.3507,
+    "cv_r2": 0.3975,
+    "cv_mae": 1.0765
+  },
+  "XGBoost": {
+    "cv_rmse": 1.3453,
+    "cv_r2": 0.4023,
+    "cv_mae": 1.0489
+  },
+  "Ensemble": {
+    "cv_rmse": 1.3234,
+    "cv_r2": 0.4216,
+    "cv_mae": 1.0598
+  }
+}

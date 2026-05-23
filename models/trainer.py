@@ -1,7 +1,4 @@
-"""
-Model trainer: trains Linear Regression, Random Forest, and XGBoost,
-evaluates them, selects the best, and saves all models.
-"""
+
 
 import numpy as np
 import joblib
@@ -17,15 +14,6 @@ from utils.helpers import MODELS_DIR, MODEL_NAMES, ensure_dirs
 
 
 def train_models(X_train, y_train, X_test, y_test):
-    """
-    Train LR, RF, and XGBoost models on the provided data.
-
-    Returns:
-        models: dict of {name: trained_model}
-        metrics: dict of {name: {rmse, r2, mae}}
-        best_name: name of the best model by R²
-    """
-    # Import xgboost here to handle if not installed
     try:
         from xgboost import XGBRegressor
         xgb_available = True
@@ -37,13 +25,10 @@ def train_models(X_train, y_train, X_test, y_test):
 
     models = {}
     metrics = {}
-
-    # 1. Linear Regression
     lr = LinearRegression()
     lr.fit(X_train, y_train)
     models["Linear Regression"] = lr
 
-    # 2. Random Forest
     rf = RandomForestRegressor(
         n_estimators=200,
         max_depth=15,
@@ -55,7 +40,6 @@ def train_models(X_train, y_train, X_test, y_test):
     rf.fit(X_train, y_train)
     models["Random Forest"] = rf
 
-    # 3. XGBoost (or GradientBoosting fallback)
     if xgb_available:
         xgb = XGBRegressor(
             n_estimators=200,
@@ -69,7 +53,6 @@ def train_models(X_train, y_train, X_test, y_test):
         xgb.fit(X_train, y_train)
         models["XGBoost"] = xgb
     else:
-        # Fallback to sklearn GradientBoostingRegressor
         gb = GradientBoostingRegressor(
             n_estimators=200,
             max_depth=6,
@@ -78,9 +61,8 @@ def train_models(X_train, y_train, X_test, y_test):
             random_state=42,
         )
         gb.fit(X_train, y_train)
-        models["XGBoost"] = gb  # Use same key for compatibility
+        models["XGBoost"] = gb
 
-    # Evaluate all models
     for name, model in models.items():
         y_pred = model.predict(X_test)
         rmse = np.sqrt(mean_squared_error(y_test, y_pred))
@@ -88,10 +70,8 @@ def train_models(X_train, y_train, X_test, y_test):
         mae = mean_absolute_error(y_test, y_pred)
         metrics[name] = {"rmse": rmse, "r2": r2, "mae": mae}
 
-    # Select best by R²
     best_name = max(metrics, key=lambda k: metrics[k]["r2"])
 
-    # Save models and metrics
     for name, model in models.items():
         safe_name = name.lower().replace(" ", "_")
         joblib.dump(model, os.path.join(MODELS_DIR, f"{safe_name}.pkl"))
@@ -103,7 +83,6 @@ def train_models(X_train, y_train, X_test, y_test):
 
 
 def load_trained_models():
-    """Load all saved models from disk."""
     models = {}
     for name in MODEL_NAMES:
         safe_name = name.lower().replace(" ", "_")
@@ -114,7 +93,6 @@ def load_trained_models():
 
 
 def load_metrics():
-    """Load saved model metrics."""
     path = os.path.join(MODELS_DIR, "metrics.pkl")
     if os.path.exists(path):
         return joblib.load(path)
@@ -122,7 +100,6 @@ def load_metrics():
 
 
 def load_best_model_name():
-    """Load name of the best model."""
     path = os.path.join(MODELS_DIR, "best_model_name.pkl")
     if os.path.exists(path):
         return joblib.load(path)
@@ -139,11 +116,11 @@ if __name__ == "__main__":
     X_train, X_test, y_train, y_test, scaler, bounds, df = prepare_data()
     models, metrics, best = train_models(X_train, y_train, X_test, y_test)
 
-    print(f"\n{'Model':<25} {'RMSE':>8} {'R²':>8} {'MAE':>8}")
+    print(f"\n{'Model':<25} {'RMSE':>8} {'R2':>8} {'MAE':>8}")
     print("-" * 55)
     for name, m in metrics.items():
-        flag = " ★" if name == best else ""
+        flag = " *" if name == best else ""
         print(f"{name:<25} {m['rmse']:>8.4f} {m['r2']:>8.4f} {m['mae']:>8.4f}{flag}")
 
-    print(f"\n✅ Best model: {best} (R² = {metrics[best]['r2']:.4f})")
+    print(f"\nBest model: {best} (R2 = {metrics[best]['r2']:.4f})")
     print(f"   Models saved to {MODELS_DIR}")

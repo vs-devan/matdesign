@@ -1,0 +1,15 @@
+{
+  "cv_accuracy": 0.4016,
+  "majority_baseline": 0.388,
+  "improvement": 0.0137,
+  "n_samples": 732,
+  "n_classes": 6,
+  "classes": [
+    "Triclinic",
+    "Monoclinic",
+    "Orthorhombic",
+    "Tetragonal",
+    "Trigonal",
+    "Hexagonal"
+  ]
+}

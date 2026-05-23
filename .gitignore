@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+data/processed_minerals.csv
+hardness_1 (1).ipynb
