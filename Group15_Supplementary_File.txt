@@ -1,0 +1,130 @@
+%%% Group15_Supplementary_File.txt
+%%% Supplementary Document - Streamlit Platform Documentation
+%%% ID5030 - Machine Learning in Science and Applications
+
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{times}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage[margin=1in]{geometry}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+
+\title{\textbf{Group 15 Supplementary Document: Interactive Platform for Mineral Hardness Prediction and Inverse Design}}
+
+\author{
+    NVS Chandu (Roll No: MM22B044) \\
+    Devanarayanan V S (Roll No: MM22B025) \\
+    Arun Barwa (Roll No: MM22B019) \\
+    \\
+    \textit{Department of Metallurgical and Materials Engineering} \\
+    \textit{Indian Institute of Technology Madras, Chennai - 600036} \\
+    \textit{ID5030 - Machine Learning in Science and Applications}
+}
+
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction}
+As part of our ID5030 project, we developed an interactive web application using Streamlit to deploy our trained machine learning models. This platform allows users to obtain hardness predictions, classify crystal systems, run genetic algorithm queries for inverse design, explore sensitivity trends, view feature explainability, and browse the minerals database. This document exhibits the interface screens, features, advantages, and limitations of this platform.
+
+\section{Hardness Prediction Dashboard}
+The Prediction page (Figure~\ref{fig:app_predict}) is the default screen of the application. Users can select between three prediction methods in the dropdown menu: the Real Mineral Model, the Probabilistic Boosting Regressor, and the Deterministic Ensemble. 
+
+Inputs can be provided by typing a chemical formula (such as $SiO_2$) or using manual sliders for elemental features. The app runs a background Python parser to check the chemical formula and display the constituent atomic fractions. The predicted hardness is shown inside a colored circular gauge indicator.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/streamlit_prediction.png}
+    \caption{Mohs Hardness Prediction interface showing formula parsing and model selection.}
+    \label{fig:app_predict}
+\end{figure}
+
+\section{Crystal System Predictor}
+The Crystal System Predictor screen (Figure~\ref{fig:app_crystal}) lets users predict the crystal system (triclinic, monoclinic, orthorhombic, tetragonal, trigonal, hexagonal, cubic) based on the elemental composition alone. The page displays the classification model metrics, including the 5-fold cross-validation accuracy of 40.2\% compared to the monoclinic majority baseline of 38.8\%.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/streamlit_crystal.png}
+    \caption{Crystal System Predictor page displaying model baseline and classification input.}
+    \label{fig:app_crystal}
+\end{figure}
+
+\section{Inverse Material Design}
+The Inverse Design screen (Figure~\ref{fig:app_inverse}) runs the genetic algorithm search. The user inputs a target hardness using a slider, and the genetic algorithm runs in the background for 50 generations with 100 individuals. The screen outputs the candidate elemental compositions that mathematically yield predictions closest to the target hardness.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/streamlit_inverse.png}
+    \caption{Genetic algorithm inverse design interface showing target slider and search results.}
+    \label{fig:app_inverse}
+\end{figure}
+
+\pagebreak
+
+\section{Sensitivity Analysis}
+The Sensitivity Analysis screen (Figure~\ref{fig:app_sens}) plots how the predicted hardness shifts as a single composition feature (such as average atomic weight or average ionization energy) changes. This helps users visualize model responses and verify if they match physical trends.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/streamlit_sensitivity.png}
+    \caption{Sensitivity Analysis screen showing predicted trends across key descriptors.}
+    \label{fig:app_sens}
+\end{figure}
+
+\section{Feature Explainability and Database}
+The app includes a Feature Explainability page (Figure~\ref{fig:app_explain}) showing Random Forest feature importance values. It also features a Minerals Database page displaying a searchable and filterable database of 3,112 minerals, and a Model Performance page that displays the residuals and actual vs predicted plots for model validation.
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \includegraphics[width=\linewidth]{figures/streamlit_explainability.png}
+        \caption{Explainability Screen}
+        \label{fig:app_explain}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.48\textwidth}
+        \includegraphics[width=\linewidth]{figures/streamlit_database.png}
+        \caption{Minerals Database Screen}
+        \label{fig:app_db}
+    \end{subfigure}
+    \caption{Explainability and Database screens of the Streamlit application.}
+    \label{fig:app_details}
+\end{figure}
+
+\section{Platform Pros and Limitations}
+Below is a list of the advantages and limitations of the web platform:
+
+\textbf{Advantages:}
+\begin{itemize}[noitemsep]
+    \item \textbf{Accessibility:} Deploying the models as a web app makes them usable by materials engineers without Python coding experience.
+    \item \textbf{Real-time formula parser:} Eliminates the need to compute descriptors manually.
+    \item \textbf{calibrated intervals:} The stochastic model provides prediction uncertainty bounds.
+\end{itemize}
+
+\textbf{Limitations:}
+\begin{itemize}[noitemsep]
+    \item \textbf{Polymorph limit:} Since composition is the only input in synthetic models, the app cannot distinguish between diamond and graphite.
+    \item \textbf{Thermodynamic non-realizability:} Evolved compositions from the genetic algorithm may be unstable in practice because there are no phase-stability constraints in the models.
+    \item \textbf{High CPU usage:} Generating SHAP explanations on-the-fly is computationally expensive and can slow down the hosting server.
+\end{itemize}
+
+\section{Local Execution Setup}
+To run this interactive platform locally:
+\begin{enumerate}
+    \item Open a terminal in the folder containing \texttt{app.py}.
+    \item Run the command:
+    \begin{verbatim}
+    streamlit run app.py
+    \end{verbatim}
+    \item The browser will open the app at \texttt{http://localhost:8501}.
+\end{enumerate}
+
+\end{document}
